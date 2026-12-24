@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -12 620 550" fill="#fffaf0" stroke="#17140f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <path id="star" fill="#17140f" stroke="none" d="M0-32Q3-3 24 0Q3 3 0 32Q-3 3-24 0Q-3-3 0-32"/>
+ <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.25" stroke="none" fill="#17140f"/></pattern>
+</defs>
+<ellipse cx="299" cy="503" rx="191" ry="11" fill="#17140f" stroke="none"/>
+<use href="#star" x="108" y="104"/><use href="#star" transform="translate(79 131) scale(.43)"/><use href="#star" transform="translate(521 346) scale(.86)"/><use href="#star" transform="translate(548 323) scale(.42)"/>
+<path fill="none" stroke-width="5" d="M410 92l18-28m-3 41 38-15m-33 32 20 1M48 386h42m-63 24h55m-15 24h20"/>
+<!-- Legs -->
+<path fill="none" stroke-width="30" d="M267 340q-5 95-108 99m149-98q64 95 128 75"/>
+<!-- Running shoes -->
+<g transform="translate(158 419) rotate(12)">
+ <path d="M9-2h54v37H9z"/><path stroke="#e63821" stroke-width="4" d="M32 2v30m11-30v30"/>
+ <path fill="#e63821" d="M26-6Q18-16-1-15q-9-42-49-36-37 5-38 47l1 72q4 21 31 14L6 55Q28 50 23 31L14 7z"/>
+ <path d="M-44-51q-21 8-19 45l1 88q-24 4-25-18l-2-75q4-44 45-40Z"/>
+ <path d="M-60 46q39-12 57 11l-52 25h-7z"/>
+ <path fill="none" stroke="#fffaf0" stroke-width="7" d="M-14-19l-14 10m26 0-15 11m5 18 11 22"/>
+ <rect x="9" y="-10" width="22" height="51" rx="10"/>
+</g>
+<g transform="translate(408 421) rotate(-24)">
+ <path d="M-37-26H8V9h-45z"/><path stroke="#e63821" stroke-width="4" d="M-23-23V5m10-28V5"/>
+ <path fill="#e63821" d="M-16-16Q-35-22-44 1l-5 33q0 14 18 15h133q18-2 13-29Q110-27 76-36 44-46 24-15L5-4Z"/>
+ <path d="M113 32H57q3-43 34-58 21 13 22 58Z"/>
+ <rect x="-53" y="32" width="171" height="20" rx="10"/>
+ <path fill="none" stroke="#fffaf0" stroke-width="7" d="M20-11l11 11m3-23 12 13M-30 11l22 7"/>
+ <rect x="-49" y="-29" width="62" height="20" rx="10"/>
+</g>
+<!-- Arms and spatula -->
+<path stroke-width="24" fill="none" d="M408 240q79 57 102-16M166 255q-38 87-96 42"/>
+<g transform="translate(71 254) rotate(-11)">
+ <rect x="-6" y="-88" width="12" height="111" rx="6"/>
+ <rect x="-12" y="-7" width="24" height="99" rx="11" fill="#e63821"/>
+ <path fill="#17140f" d="M-30-102Q-39-150-29-151H29Q39-150 30-102Q28-84 0-81Q-28-84-30-102"/>
+ <path stroke="#ffd131" stroke-width="5" d="M-16-138v32M0-138v32m16-32v32"/>
+</g>
+<path d="M106 296q-10 25-29 29-15-3-10-15-30 0-25-16-12-6-5-20-10-13 8-22l20-5q12-2 12 9 30-9 29 14l-4 15q14 4 4 11Z"/>
+<path fill="none" stroke-width="4" d="M37 274l29-7m-24 27 25-7m0 23 15-6m-5-48q-22 12-11 24 6 4 15-3-6 7 4 14"/>
+<g transform="translate(505 209) rotate(17)">
+ <path d="M-28 28q-22-32-7-56 11-12 11-36 1-20 17-13 17 7 10 39h27q23 2 14 21 11 13-1 23 6 14-15 23Z"/>
+ <path fill="none" stroke-width="4" d="M44-17H21m22 23H21M2-38Q17-7-5 1"/>
+ <rect x="-37" y="21" width="72" height="21" rx="10"/>
+</g>
+<!-- Egg white -->
+<path d="M157 185C113 125 182 80 236 92C284 106 305 66 357 90C404 108 382 146 427 174C492 211 449 263 439 289C429 322 460 350 412 375C373 394 342 360 302 374C262 397 222 397 186 364C163 342 130 354 119 310C105 260 180 238 157 185Z"/>
+<path fill="url(#dots)" stroke="none" d="M133 277Q124 330 191 334T296 354Q374 329 415 361Q387 377 340 364C278 349 264 427 178 347Q106 338 133 277"/>
+<circle cx="295" cy="242" r="113" fill="#ffaf16"/>
+<circle cx="300" cy="234" r="103" fill="#ffcf30" stroke="none"/>
+<path stroke-width="10" stroke="#fff6cc" d="M213 212q5-20 22-31m14-8 1-1"/>
+<!-- Face -->
+<g transform="rotate(-7 297 236)">
+ <g fill="#17140f" stroke="none"><ellipse cx="279" cy="222" rx="12" ry="26"/><ellipse cx="351" cy="215" rx="12" ry="23"/></g>
+ <path d="M260 186q9-14 24-9m44-3q14-8 24 5" fill="none"/>
+ <path d="M252 256Q311 282 367 248Q357 315 305 311Q271 308 252 256Z" fill="#17140f"/>
+ <path d="M280 294Q298 271 328 286L344 282Q316 320 280 294Z" stroke="none" fill="#ff6042"/>
+ <path d="M244 263q2-10 13-14m101-6 16 9" fill="none" stroke-width="5"/>
+ <path stroke="#e63821" stroke-width="4" d="M229 241l-6 8m15-8-5 8m148-16-5 8m14-8-5 8"/>
+</g>
+<!-- Chef hat -->
+<g transform="translate(256 111) rotate(-13)">
+ <path d="M-55 18l-6-29q-41-11-28-43 9-23 39-18 29-56 80-14 44-16 59 18 13 33-28 53L55 18Q0 8-55 18Z"/>
+ <path fill="none" stroke-width="4" d="M-50-72l-3 12m83-26-7 13m-62 56 7 21m70-24L33 4M-53 5Q-6-6 55 5"/>
+</g>
+</svg>

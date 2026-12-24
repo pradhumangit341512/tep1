@@ -1,0 +1,99 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { useCart } from "@/lib/cart";
+import { nav, site } from "@/lib/site";
+
+export function Navbar() {
+  const path = usePathname();
+  const { count, total, setOpen } = useCart();
+  const [expanded, toggle] = useState(false);
+  return (
+    <header
+      className="sticky top-0 z-50 border-b-2 bg-cream"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") toggle(false);
+      }}
+    >
+      <nav
+        aria-label="Main"
+        className="wrap flex h-[68px] items-center justify-between gap-2 lg:h-[80px]"
+      >
+        <Link
+          href="/"
+          onClick={() => toggle(false)}
+          className="brand flex items-center gap-2.5"
+        >
+          <Image
+            src="/logo.png"
+            alt=""
+            width={50}
+            height={50}
+            priority
+            className="w-10 rounded-full border-2 lg:w-[50px]"
+          />
+          {site.name}
+        </Link>
+        <div
+          id="mobile-menu"
+          className={
+            (expanded ? "flex" : "hidden") +
+            " absolute inset-x-0 top-full max-h-[75dvh] flex-col gap-4 overflow-auto border-b-2 bg-cream p-6 font-bold lg:static lg:flex lg:flex-row lg:gap-7 lg:overflow-visible lg:border-0 lg:p-0 lg:text-sm"
+          }
+        >
+          {nav.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={path === l.href ? "page" : undefined}
+              className="hover:text-chilli aria-[current=page]:underline decoration-chilli decoration-[3px] underline-offset-8"
+              onClick={() => toggle(false)}
+            >
+              {l.label}
+            </Link>
+          ))}
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            className="cart-btn"
+            onClick={() => {
+              toggle(false);
+              setOpen(true);
+            }}
+            aria-label={`Open cart, ${count} items, ₹${total}`}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden
+            >
+              <path d="M4 8h16l1 13H3zM8 10V7a4 4 0 1 1 8 0v3" />
+            </svg>
+            <span className="hidden sm:inline">
+              {count ? "₹" + total : "Cart"}
+            </span>
+            <span className="rounded-full bg-yolk px-2 text-xs leading-6 text-ink">
+              {count}
+            </span>
+          </button>
+          <button
+            aria-label="Toggle navigation"
+            aria-expanded={expanded}
+            aria-controls="mobile-menu"
+            onClick={() => toggle(!expanded)}
+            className="size-10 text-2xl lg:hidden"
+          >
+            {expanded ? "×" : "☰"}
+          </button>
+        </div>
+      </nav>
+    </header>
+  );
+}

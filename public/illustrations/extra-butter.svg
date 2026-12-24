@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 208" stroke="#321c17" stroke-linejoin="round" stroke-linecap="round">
+ <title>Extra Butter</title><path fill="#dac4f7" stroke="none" d="M0 0h240v208H0z"/>
+ <path d="M31 31v20m-10-10h20m168 113v16m-8-8h16" stroke-width="4"/>
+ <path d="M187 33l7-13m3 19 15-6" stroke-width="3"/>
+ <ellipse cx="120" cy="171" rx="74" ry="8" fill="#321c17" stroke-width="0"/><g transform="translate(120 105) rotate(-3) scale(1)"><ellipse cx="0" cy="21" rx="90" ry="44" fill="#c57845" stroke-width="3"/><ellipse cx="0" cy="16" rx="90" ry="44" fill="#fff9dd" stroke-width="3"/><ellipse cx="0" cy="16" rx="77" ry="33" fill="#ffe4ad" stroke-width="1.6"/><path d="M-46-12L14-31 49-15V16L-16 35-46 18Z" fill="#ffd44b" stroke="#321c17" stroke-width="3"/><path d="M-46-12L-16 5 49-15M-16 5V35" fill="none" stroke="#321c17" stroke-width="3"/></g></svg>
