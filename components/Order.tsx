@@ -7,7 +7,7 @@ export function Order() {
   return (
     <section id="order" className="px-5 pb-24">
       <Reveal>
-        <div className="grain relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] border-4 border-ink bg-yolk p-8 sm:p-14">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] border-4 border-ink bg-yolk p-8 sm:p-14">
           <div className="relative grid items-center gap-10 md:grid-cols-[1.3fr_0.7fr]">
             <div>
               <h2 className="font-display text-5xl font-black leading-none tracking-tight sm:text-6xl [font-variation-settings:'SOFT'_100]">

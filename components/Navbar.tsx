@@ -13,7 +13,7 @@ export function Navbar() {
   const [expanded, toggle] = useState(false);
   return (
     <header
-      className="sticky top-0 z-50 border-b-2 bg-cream"
+      className="sticky top-0 z-50 border-b-2 border-ink bg-ink text-white"
       onKeyDown={(e) => {
         if (e.key === "Escape") toggle(false);
       }}
@@ -25,15 +25,15 @@ export function Navbar() {
         <Link
           href="/"
           onClick={() => toggle(false)}
-          className="brand flex items-center gap-2.5"
+          className="brand text-yolk flex items-center gap-2.5"
         >
           <Image
             src="/logo.png"
             alt=""
-            width={50}
-            height={50}
+            width={64}
+            height={64}
             priority
-            className="w-10 rounded-full border-2 lg:w-[50px]"
+            className="size-13 shrink-0 rounded-full lg:size-16"
           />
           {site.name}
         </Link>
@@ -41,7 +41,7 @@ export function Navbar() {
           id="mobile-menu"
           className={
             (expanded ? "flex" : "hidden") +
-            " absolute inset-x-0 top-full max-h-[75dvh] flex-col gap-4 overflow-auto border-b-2 bg-cream p-6 font-bold lg:static lg:flex lg:flex-row lg:gap-7 lg:overflow-visible lg:border-0 lg:p-0 lg:text-sm"
+            " absolute inset-x-0 top-full max-h-[75dvh] flex-col gap-4 overflow-auto border-b-2 border-ink bg-ink text-white p-6 font-bold lg:static lg:flex lg:flex-row lg:gap-7 lg:overflow-visible lg:border-0 lg:p-0 lg:text-sm"
           }
         >
           {nav.map((l) => (
@@ -49,7 +49,7 @@ export function Navbar() {
               key={l.href}
               href={l.href}
               aria-current={path === l.href ? "page" : undefined}
-              className="hover:text-chilli aria-[current=page]:underline decoration-chilli decoration-[3px] underline-offset-8"
+              className="hover:text-yolk aria-[current=page]:underline decoration-yolk decoration-[3px] underline-offset-8"
               onClick={() => toggle(false)}
             >
               {l.label}
@@ -79,7 +79,7 @@ export function Navbar() {
             <span className="hidden sm:inline">
               {count ? "₹" + total : "Cart"}
             </span>
-            <span className="rounded-full bg-yolk px-2 text-xs leading-6 text-ink">
+            <span className="rounded-full bg-ink px-2 text-xs leading-6 text-yolk">
               {count}
             </span>
           </button>

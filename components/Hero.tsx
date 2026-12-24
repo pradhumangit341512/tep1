@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export function Hero() {
   return (
-    <section className="grain relative overflow-hidden bg-yolk">
+    <section className="relative overflow-hidden bg-yolk">
       <div className="wrap hero">
         <div>
           <a

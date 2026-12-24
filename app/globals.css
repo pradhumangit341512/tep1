@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-yolk: #fcd02c;
+  --color-yolk: #fccf2c;
   --color-yolk-deep: #f2b705;
-  --color-ink: #111111;
-  --color-cream: #fff8e1;
-  --color-shell: #fffdf6;
-  --color-chilli: #e41e1e;
+  --color-ink: #000000;
+  --color-cream: #fff9eb;
+  --color-shell: #ffffff;
+  --color-chilli: #a82716;
   --color-leaf: #1f6b35;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
@@ -48,16 +48,6 @@ body {
   color: var(--color-ink);
 }
 
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.18;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .22  0 0 0 0 .05  0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -71,13 +61,6 @@ body {
   }
 }
 
-@theme {
-  --color-yolk: #ffcf30;
-  --color-ink: #17140f;
-  --color-shell: #fffdf7;
-  --color-cream: #fff9eb;
-  --color-chilli: #c92e18;
-}
 button,
 select {
   cursor: pointer;
@@ -136,6 +119,8 @@ button:disabled {
   gap: 10px;
 }
 .cart-btn {
+  background: var(--color-yolk);
+  color: var(--color-ink);
   padding: 10px 18px;
   font-size: 14px;
 }
@@ -155,7 +140,7 @@ button:disabled {
 .action:hover,
 .cart-btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 4px var(--color-chilli);
+  box-shadow: 0 4px var(--color-yolk-deep);
 }
 .hero {
   display: grid;
@@ -171,7 +156,7 @@ button:disabled {
 }
 .hero h1 span {
   display: inline-block;
-  color: #c82c17;
+  color: var(--color-ink);
   position: relative;
   transform: skewX(-7deg);
 }
@@ -430,8 +415,8 @@ dialog::backdrop {
 
 .launch {
   scroll-margin-top: 82px;
-  background: #bb291a;
-  color: var(--color-cream);
+  background: var(--color-yolk);
+  color: var(--color-ink);
   border-bottom: 3px solid var(--color-ink);
 }
 .launch-grid {
@@ -442,7 +427,7 @@ dialog::backdrop {
   padding-block: 44px;
 }
 .launch-intro .kicker {
-  color: var(--color-yolk);
+  color: var(--color-ink);
 }
 .launch h2 {
   font-size: clamp(37px, 4vw, 58px);
@@ -486,8 +471,8 @@ dialog::backdrop {
 .new-badge {
   display: inline-block;
   font-weight: 900;
-  background: #bb291a;
-  color: white;
+  background: var(--color-ink);
+  color: var(--color-yolk);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.1em;

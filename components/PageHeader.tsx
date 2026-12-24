@@ -12,7 +12,7 @@ export function PageHeader({
   compact?: boolean;
 }) {
   return (
-    <section className="grain relative overflow-hidden border-b-2 bg-yolk">
+    <section className="relative overflow-hidden border-b-2 bg-yolk">
       <div className={"wrap relative " + (compact ? "py-9" : "py-16")}>
         <FriedEgg
           size={compact ? 110 : 165}

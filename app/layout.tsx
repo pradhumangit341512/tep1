@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   icons: { icon: "/logo.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#fcd02c" };
+export const viewport: Viewport = { themeColor: "#fccf2c" };
 
 const jsonLd = {
   "@context": "https://schema.org",
