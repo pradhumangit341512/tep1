@@ -48,7 +48,12 @@ export function Navbar() {
             <Link
               key={l.href}
               href={l.href}
-              aria-current={path === l.href ? "page" : undefined}
+              aria-current={
+                path === l.href ||
+                (l.href === "/menu" && path.startsWith("/menu/"))
+                  ? "page"
+                  : undefined
+              }
               className="hover:text-yolk aria-[current=page]:underline decoration-yolk decoration-[3px] underline-offset-8"
               onClick={() => toggle(false)}
             >

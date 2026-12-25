@@ -12,7 +12,8 @@ export function CategoryTiles() {
             <li key={c.id}>
               <Link
                 className="group flex items-center gap-2 border-t border-ink/40 py-4 font-bold hover:underline"
-                href={"/menu#" + c.id}
+                prefetch={false}
+                href={"/menu/" + c.id}
               >
                 {c.title}
                 <span className="ml-auto text-xs">

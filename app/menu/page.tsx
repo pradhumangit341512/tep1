@@ -1,26 +1,24 @@
+import { JsonLd } from "@/components/JsonLd";
+import { menuSchema } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { dishPhotos } from "@/lib/dishPhotos";
-import type { Metadata } from "next";
+
 import { MenuExplorer } from "@/components/MenuExplorer";
 import { PageHeader } from "@/components/PageHeader";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  openGraph: {
-    url: "/menu",
-    title: "Menu | The Egg Press",
-    images: ["/logo.png"],
-  },
-  title: "Menu",
-  description:
-    "The full Egg Press menu with prices: omelettes, tandoori specials, egg rolls, half fry, bhurji, pizzas, burgers, Maggi, thali combos and a pure-veg menu in Jagatpura, Jaipur.",
-  alternates: { canonical: "/menu" },
-};
+export const metadata = pageMetadata(
+  "/menu",
+  "Egg Menu & Prices in Jagatpura, Jaipur",
+  "Compare prices for omelettes, half fry, boiled eggs, egg rolls, tandoori bhurji and thalis at The Egg Press. Order in Jagatpura, Jaipur on WhatsApp.",
+);
 
 export default function MenuPage() {
   return (
     <>
-      <PageHeader compact eyebrow="The Egg Press" title="Our menu">
-        <p>Pick your dishes and order via WhatsApp.</p>
+      <JsonLd data={menuSchema} />
+      <PageHeader compact eyebrow="The Egg Press" title="Egg & veg menu">
+        <p>Order from The Egg Press in {site.area} via WhatsApp.</p>
         <div className="mt-4 flex flex-wrap gap-3 text-sm font-bold">
           <a
             href={site.menuPdf}

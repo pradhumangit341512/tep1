@@ -1,20 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+
 import { CateringForm } from "@/components/CateringForm";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  openGraph: {
-    url: "/catering",
-    title: "Catering | The Egg Press",
-    images: ["/logo.png"],
-  },
-  title: "Events & catering",
-  description:
-    "Egg catering in Jaipur: book The Egg Press for your party or event. Tell us the date, guest count and budget and we’ll get back to you.",
-  alternates: { canonical: "/catering" },
-};
+export const metadata = pageMetadata(
+  "/catering",
+  "Egg & Vegetarian Catering in Jaipur",
+  "Plan a party or office lunch in Jaipur with The Egg Press. Browse our egg and vegetarian menu and request a catering quote for your date and guest count.",
+);
 
 const points = [
   "Pick from the full Egg Press menu, including the pure-veg dishes",

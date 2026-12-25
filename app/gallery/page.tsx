@@ -1,5 +1,6 @@
+import { pageMetadata } from "@/lib/seo";
 import { dishPhotos } from "@/lib/dishPhotos";
-import type { Metadata } from "next";
+
 import Image from "next/image";
 import Link from "next/link";
 import { DishImage } from "@/components/DishImage";
@@ -9,16 +10,11 @@ import { Reveal } from "@/components/Reveal";
 import { photos as curated } from "@/lib/photos";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  openGraph: {
-    url: "/gallery",
-    title: "Gallery | The Egg Press",
-    images: ["/logo.png"],
-  },
-  alternates: { canonical: "/gallery" },
-  title: "Gallery",
-  description: "Photos of the food at The Egg Press, Jagatpura, Jaipur.",
-};
+export const metadata = pageMetadata(
+  "/gallery",
+  "Food Gallery in Jagatpura, Jaipur",
+  "Explore egg rolls, omelettes, bhurji and vegetarian dishes from The Egg Press in Jagatpura, Jaipur. Find menu prices and customer photos.",
+);
 
 export default function Gallery() {
   const photos = [
@@ -71,7 +67,8 @@ export default function Gallery() {
                   <li key={c.id}>
                     <Link
                       className="block overflow-hidden rounded-2xl border-2 bg-shell text-center font-bold hover:underline"
-                      href={"/menu#" + c.id}
+                      prefetch={false}
+                      href={"/menu/" + c.id}
                     >
                       <DishImage
                         item={c.items[0]}

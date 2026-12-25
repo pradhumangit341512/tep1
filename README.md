@@ -38,7 +38,7 @@ environment variables on Vercel (Project → Settings → Environment Variables)
 | Full street address | `ADDRESS` | `NEXT_PUBLIC_ADDRESS` |
 | Opening hours | `HOURS` | `NEXT_PUBLIC_HOURS` |
 | Instagram page | `INSTAGRAM` | `NEXT_PUBLIC_INSTAGRAM` |
-| Site address (custom domain) | `url` | `NEXT_PUBLIC_SITE_URL` (default `https://tep-six.vercel.app`) |
+| Site address (custom domain) | `url` | `NEXT_PUBLIC_SITE_URL` (default `https://tep1-two.vercel.app`) |
 | WhatsApp number (digits, with 91) | `whatsapp` | `NEXT_PUBLIC_WHATSAPP` |
 | Google Analytics ID (`G-…`) | | `NEXT_PUBLIC_GA_ID` |
 | Search Console verification token | | `NEXT_PUBLIC_GSC_VERIFICATION` |

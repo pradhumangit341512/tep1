@@ -1,20 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+
 import { Faq, type FaqItem } from "@/components/Faq";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  openGraph: {
-    url: "/contact",
-    title: "Contact | The Egg Press",
-    images: ["/logo.png"],
-  },
-  title: "Contact",
-  description:
-    "Call, WhatsApp or get directions to The Egg Press in Jagatpura, Jaipur. Opening hours, address and FAQ.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = pageMetadata(
+  "/contact",
+  "Contact & Directions in Jagatpura, Jaipur",
+  "Call The Egg Press on +91 91163 46573, message us on WhatsApp or get directions to our Jagatpura location in Jaipur.",
+);
 
 const faqs: FaqItem[] = [
   {

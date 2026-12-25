@@ -18,6 +18,8 @@ const INSTAGRAM = "";
 const env = (v: string | undefined, fallback: string) =>
   v && v.trim() !== "" ? v.trim() : fallback;
 
+const placeId = "ChIJ9UyM0o3JbTkRO_QD1T8BOXE";
+const mapsQuery = encodeURIComponent("The Egg Press, Jagatpura, Jaipur");
 export const site = {
   name: "The Egg Press",
   tagline: "Fresh. Fast. Egg-cellent.",
@@ -29,21 +31,27 @@ export const site = {
   // WhatsApp number: international format, digits only.
   whatsapp: env(process.env.NEXT_PUBLIC_WHATSAPP, "919116346573"),
   // Google review link built from the Place ID printed in your QR code.
-  reviewUrl:
-    "https://search.google.com/local/writereview?placeid=ChIJ9UyM0o3JbTkRO_QD1T8BOXE",
+  reviewUrl: "https://search.google.com/local/writereview?placeid=" + placeId,
   profileUrl:
-    "https://local.google.com/place?placeid=ChIJ9UyM0o3JbTkRO_QD1T8BOXE",
-  mapEmbed:
-    "https://www.google.com/maps?q=The+Egg+Press+Jagatpura+Jaipur&output=embed",
+    "https://www.google.com/maps/search/?api=1&query=" +
+    mapsQuery +
+    "&query_place_id=" +
+    placeId,
+  mapEmbed: "https://www.google.com/maps?q=" + mapsQuery + "&output=embed",
   directionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=" +
-    encodeURIComponent("The Egg Press, Jagatpura, Jaipur"),
+    mapsQuery +
+    "&destination_place_id=" +
+    placeId,
   swiggyUrl: env(process.env.NEXT_PUBLIC_SWIGGY_URL, SWIGGY_URL),
   address: env(process.env.NEXT_PUBLIC_ADDRESS, ADDRESS),
   hours: env(process.env.NEXT_PUBLIC_HOURS, HOURS),
   instagram: env(process.env.NEXT_PUBLIC_INSTAGRAM, INSTAGRAM),
   // Production address of the site. Change it when you connect a custom domain.
-  url: env(process.env.NEXT_PUBLIC_SITE_URL, "https://tep-six.vercel.app"),
+  url: new URL(
+    env(process.env.NEXT_PUBLIC_SITE_URL, "https://tep1-two.vercel.app"),
+  ).origin,
+  pin: env(process.env.NEXT_PUBLIC_PIN_CODE, ""),
   // Optional analytics / Search Console (leave empty to disable)
   gaId: env(process.env.NEXT_PUBLIC_GA_ID, ""), // e.g. G-XXXXXXXXXX
   gscToken: env(process.env.NEXT_PUBLIC_GSC_VERIFICATION, ""),

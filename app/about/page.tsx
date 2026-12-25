@@ -1,21 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+
 import Image from "next/image";
 import { PageHeader } from "@/components/PageHeader";
 import { Pledge } from "@/components/Pledge";
 import { Reveal } from "@/components/Reveal";
 import { Order } from "@/components/Order";
 
-export const metadata: Metadata = {
-  openGraph: {
-    url: "/about",
-    title: "About | The Egg Press",
-    images: ["/logo.png"],
-  },
-  alternates: { canonical: "/about" },
-  title: "Our story",
-  description:
-    "The Egg Press is an egg street-food spot in Jagatpura, Jaipur with 70+ egg dishes and a pure-veg menu.",
-};
+export const metadata = pageMetadata(
+  "/about",
+  "Our Jaipur Egg Street Food Kitchen",
+  "Meet The Egg Press in Jagatpura, Jaipur. Discover how we serve eggs in rolls, pizzas, omelettes and thalis alongside a pure vegetarian menu.",
+);
 
 const facts = [
   { big: "70+", small: "egg dishes on the menu" },
