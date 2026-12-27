@@ -28,7 +28,7 @@ Confirm the Jagatpura locality and all service options. Use genuine photos of th
 
 1. Use the owner’s [Search Console](https://search.google.com/search-console/) account to add or select the URL prefix https://www.theeggpress.in/.
 2. Keep public/googlecdb7007e5f32b99e.html deployed. Check that the HTML file method for the selected Google account and URL prefix requests that exact filename, then click Verify in Search Console.
-3. Submit https://www.theeggpress.in/sitemap.xml under Sitemaps. The text sitemap at https://www.theeggpress.in/sitemap.txt mirrors the same URLs if the XML fetch fails. Inspect the homepage, menu and category URLs in URL Inspection.
+3. Use https://www.theeggpress.in/sitemap.txt under Sitemaps. This is the sitemap Google successfully read. The XML version at /sitemap.xml remains available with identical URLs. Inspect the homepage, menu and category URLs in URL Inspection.
 4. Review queries, clicks and impressions by page after Google processes the site. Compare 28-day periods for local searches such as “egg roll Jagatpura” or “omelette Jaipur”.
 
 Set NEXT_PUBLIC_ADDRESS, NEXT_PUBLIC_PIN_CODE and NEXT_PUBLIC_HOURS in Vercel once confirmed. Rebuild and compare the contact page with the verified Google listing.

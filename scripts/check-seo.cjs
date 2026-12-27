@@ -30,7 +30,7 @@ async function check() {
   );
   const origin = live || urls[0].origin;
   assert.ok(
-    (await read("/robots.txt")).includes("Sitemap: " + origin + "/sitemap.xml"),
+    (await read("/robots.txt")).includes("Sitemap: " + origin + "/sitemap.txt"),
   );
   if (live) {
     assert.equal(
