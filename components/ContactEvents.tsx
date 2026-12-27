@@ -1,9 +1,31 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 
+function send(name: string, path: string) {
+  const analytics = window as Window & {
+    gtag?: (
+      type: "event",
+      name: string,
+      fields: { page_location: string },
+    ) => void;
+  };
+  analytics.gtag?.("event", name, { page_location: location.origin + path });
+}
+
 export function ContactEvents() {
+  const path = usePathname();
+  const previous = useRef(path);
+  // The initial gtag configuration covers the first page load. Track Next.js
+  // navigation here because automatic history and outbound capture are off.
+  useEffect(() => {
+    if (previous.current === path) return;
+    previous.current = path;
+    send("page_view", path);
+  }, [path]);
+
   useEffect(() => {
     function track(event: MouseEvent) {
       const anchor =
@@ -21,10 +43,7 @@ export function ContactEvents() {
                 : null;
       if (!action) return;
       // Never include the WhatsApp message, phone number or cart in these events.
-      const analytics = window as Window & {
-        gtag?: (type: "event", name: string) => void;
-      };
-      analytics.gtag?.("event", action);
+      send(action, location.pathname);
     }
     document.addEventListener("click", track, true);
     return () => document.removeEventListener("click", track, true);

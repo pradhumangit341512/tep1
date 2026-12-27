@@ -62,7 +62,7 @@ export default function RootLayout({
               strategy="afterInteractive"
             />
             <Script id="ga" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${site.gaId}');`}
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${site.gaId}',{page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false});`}
             </Script>
           </>
         )}
