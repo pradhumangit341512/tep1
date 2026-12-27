@@ -13,7 +13,7 @@ import { site } from "@/lib/site";
 export const metadata = pageMetadata(
   "/gallery",
   "Food Gallery in Jagatpura, Jaipur",
-  "Explore egg rolls, omelettes, bhurji and vegetarian dishes from The Egg Press in Jagatpura, Jaipur. Find menu prices and customer photos.",
+  "Browse dishes from The Egg Press in Jagatpura, Jaipur, including bread egg bhurji, masala eggs and a cheese burger. View the menu for prices.",
 );
 
 export default function Gallery() {
@@ -39,6 +39,7 @@ export default function Gallery() {
                     alt={p.alt}
                     width={800}
                     height={800}
+                    sizes="(min-width:1024px) 360px, (min-width:640px) 48vw, 94vw"
                     className="h-auto w-full rounded-3xl border-4 border-ink"
                   />
                 </Reveal>
@@ -81,6 +82,9 @@ export default function Gallery() {
             </ul>
           </div>
         )}
+        <Link href="/menu" className="action mt-8">
+          See dishes and prices ↗
+        </Link>
       </section>
     </>
   );

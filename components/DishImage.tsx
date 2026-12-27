@@ -16,7 +16,7 @@ export function DishImage({
       src={photo?.src ?? "/illustrations/" + item.id + ".svg"}
       alt={photo?.alt ?? item.name + " illustration"}
       width={480}
-      height={416}
+      height={photo ? 480 : 416}
       sizes="(max-width:640px) 45vw, 300px"
       unoptimized={!photo}
       className={className}

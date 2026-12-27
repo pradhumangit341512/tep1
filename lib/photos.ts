@@ -5,7 +5,28 @@ export interface Photo {
 
 // ── Gallery page + home page strip ──────────────────────────────────────
 // Add your real food photos here. They appear automatically.
-export const photos: Photo[] = [];
+export const photos: Photo[] = [
+  {
+    src: "/photos/cheese-burger.jpeg",
+    alt: "Cheese burger with melted cheese and vegetables",
+  },
+  {
+    src: "/photos/cheese-and-olive-slices.jpeg",
+    alt: "Cheese and olive slices with green chutney",
+  },
+  {
+    src: "/photos/bread-egg-bhurji.jpeg",
+    alt: "Egg bhurji with toast and sliced onion",
+  },
+  {
+    src: "/photos/toasted-squares.jpeg",
+    alt: "Toasted squares with grated cheese and two dips",
+  },
+  {
+    src: "/photos/masala-egg.jpeg",
+    alt: "Boiled eggs tossed in masala with onions",
+  },
+];
 
 // ── Menu photos ─────────────────────────────────────────────────────────
 // A photo for a whole menu section (key = category id, see lib/menu.ts):

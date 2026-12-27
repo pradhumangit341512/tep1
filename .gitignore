@@ -10,3 +10,6 @@ next-env.d.ts
 
 .test-build/
 .vercel
+
+# Original WhatsApp uploads stay local. Publish named copies under public/photos.
+/public/photos/itemphotos/
