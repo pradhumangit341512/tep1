@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 
 import { site } from "@/lib/site";
@@ -55,22 +56,20 @@ export function Order() {
               </div>
             </div>
 
-            <a
-              href={site.reviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/reviews"
               className="mx-auto block w-full max-w-[260px] rounded-3xl border-4 border-ink bg-shell p-6 text-center shadow-[8px_8px_0_0_var(--color-ink)]"
             >
               <p className="text-xs font-extrabold uppercase tracking-[0.2em]">
-                Loved it?
+                Been to the cart?
               </p>
               <p className="mt-2 font-display text-3xl font-black leading-tight">
-                Review us on <span className="text-chilli">Google</span>
+                <span className="text-chilli">Google</span> reviews
               </p>
               <p className="mt-3 text-sm font-semibold underline underline-offset-4">
-                Leave a review →
+                Read or write a review →
               </p>
-            </a>
+            </Link>
           </div>
         </div>
       </Reveal>

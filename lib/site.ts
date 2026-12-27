@@ -34,6 +34,7 @@ export const site = {
   // WhatsApp number: international format, digits only.
   whatsapp: env(process.env.NEXT_PUBLIC_WHATSAPP, "919116346573"),
   // Google review link built from the Place ID printed in your QR code.
+  readReviewsUrl: "https://search.google.com/local/reviews?placeid=" + placeId,
   reviewUrl: "https://search.google.com/local/writereview?placeid=" + placeId,
   profileUrl:
     "https://www.google.com/maps/search/?api=1&query=" +
@@ -70,6 +71,7 @@ export const nav = [
   { href: "/about", label: "Our story" },
   { href: "/catering", label: "Catering" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/reviews", label: "Reviews" },
   { href: "/contact", label: "Contact" },
 ];
 

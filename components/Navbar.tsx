@@ -45,7 +45,7 @@ export function Navbar() {
           id="mobile-menu"
           className={
             (expanded ? "flex" : "hidden") +
-            " absolute inset-x-0 top-full max-h-[75dvh] flex-col gap-4 overflow-auto border-b-2 border-ink bg-ink text-white p-6 font-bold lg:static lg:flex lg:flex-row lg:gap-7 lg:overflow-visible lg:border-0 lg:p-0 lg:text-sm"
+            " absolute inset-x-0 top-full max-h-[75dvh] flex-col gap-4 overflow-auto border-b-2 border-ink bg-ink text-white p-6 font-bold lg:static lg:flex lg:flex-row lg:gap-4 xl:gap-7 lg:overflow-visible lg:border-0 lg:p-0 lg:text-sm"
           }
         >
           {nav.map((l) => (

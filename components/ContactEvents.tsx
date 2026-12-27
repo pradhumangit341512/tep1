@@ -40,7 +40,9 @@ export function ContactEvents() {
               ? "directions_click"
               : anchor.href === site.reviewUrl
                 ? "review_link_click"
-                : null;
+                : anchor.href === site.readReviewsUrl
+                  ? "read_reviews_click"
+                  : null;
       if (!action) return;
       // Never include the WhatsApp message, phone number or cart in these events.
       send(action, location.pathname);
