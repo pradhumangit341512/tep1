@@ -52,10 +52,17 @@ export default function Contact() {
   return (
     <>
       <PageHeader eyebrow="Contact" title="Say hello. Or order.">
-        Find us in {site.area}.
+        <a
+          className="underline underline-offset-4"
+          href={site.directionsUrl}
+          rel="noreferrer"
+          target="_blank"
+        >
+          {site.fullAddress} ↗
+        </a>
       </PageHeader>
 
-      <section className="mx-auto max-w-6xl px-5 py-20">
+      <section className="mx-auto max-w-6xl px-5 py-10">
         <ul
           className={`grid gap-4 sm:grid-cols-2 ${cards.length > 4 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}
         >
@@ -71,7 +78,7 @@ export default function Contact() {
                   <p className="text-xs font-extrabold uppercase tracking-[0.2em]">
                     {c.label}
                   </p>
-                  <p className="mt-2 font-display text-2xl font-black leading-tight">
+                  <p className="mt-2 break-words font-display text-xl font-black leading-tight">
                     {c.value}
                   </p>
                 </a>
@@ -86,7 +93,7 @@ export default function Contact() {
                 <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-chilli">
                   Address
                 </p>
-                <p className="mt-1 text-lg font-semibold">{site.address}</p>
+                <p className="mt-1 text-lg font-semibold">{site.fullAddress}</p>
               </div>
             )}
             {site.hours && (

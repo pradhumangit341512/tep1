@@ -20,10 +20,25 @@ async function check() {
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
     (m) => new URL(m[1]),
   );
+  assert.ok(urls.length, "Missing sitemap entries");
+  const canonicalUrls = urls.map((url) => url.href);
+  assert.equal(new Set(canonicalUrls).size, urls.length, "Duplicate URL");
+  assert.deepEqual(
+    (await read("/sitemap.txt")).trim().split(/\r?\n/),
+    canonicalUrls,
+    "Text and XML sitemaps must match",
+  );
   const origin = live || urls[0].origin;
   assert.ok(
     (await read("/robots.txt")).includes("Sitemap: " + origin + "/sitemap.xml"),
   );
+  if (live) {
+    assert.equal(
+      (await read("/googlecdb7007e5f32b99e.html")).trim(),
+      "google-site-verification: googlecdb7007e5f32b99e.html",
+    );
+  }
+  const pages = new Map();
   const titles = new Set(),
     descriptions = new Set();
   const home = await read("/");
@@ -55,8 +70,44 @@ async function check() {
       ),
       path,
     );
+    if (path === "/") {
+      assert.ok(
+        data.some(
+          (d) =>
+            d["@type"] === "WebSite" &&
+            d.name === "The Egg Press" &&
+            d.url === origin + "/",
+        ),
+      );
+      assert.ok(
+        data.some(
+          (d) =>
+            d["@type"] === "Restaurant" &&
+            d.address.streetAddress &&
+            d.address.postalCode,
+        ),
+      );
+    }
     if (path.startsWith("/menu/")) {
-      assert.ok(home.includes('href="' + path + '"'), path);
+      const parent =
+        path.split("/").length === 4
+          ? path.slice(0, path.lastIndexOf("/"))
+          : "/";
+      assert.ok(
+        (parent === "/" ? home : pages.get(parent)).includes(
+          'href="' + path + '"',
+        ),
+        path,
+      );
+      if (parent !== "/") {
+        const dish = data.find((d) => d["@type"] === "MenuItem");
+        assert.equal(dish.url, url.href);
+        assert.ok(dish.offers.price > 0 && dish.offers.priceCurrency === "INR");
+        assert.ok(
+          html.includes("https://wa.me/") &&
+            html.includes("destination_place_id="),
+        );
+      } else pages.set(path, html);
       assert.ok(
         data.some((d) => d["@type"] === "BreadcrumbList"),
         path,

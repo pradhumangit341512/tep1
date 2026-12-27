@@ -1,3 +1,4 @@
+import { dishById } from "./dishes";
 import type { Metadata } from "next";
 import { site } from "./site";
 import { addOns, categories, type Category } from "./menu";
@@ -53,6 +54,7 @@ export const restaurant = {
   image: site.url + "/logo.png",
   description: "Egg street food and a pure-veg menu in " + site.area + ".",
   telephone: site.phoneHref.slice(4),
+  openingHours: site.openingHours,
   servesCuisine: ["Indian street food", "Egg dishes"],
   menu: site.url + "/menu",
   hasMenu: {
@@ -89,6 +91,12 @@ export const menuSchema = {
     hasMenuItem: c.items.map((i) => ({
       "@type": "MenuItem",
       name: i.name,
+      ...(dishById.has(i.id)
+        ? {
+            url: site.url + dishById.get(i.id)!.path,
+            description: dishById.get(i.id)!.description,
+          }
+        : {}),
       offers: { "@type": "Offer", price: i.price, priceCurrency: "INR" },
     })),
   })),

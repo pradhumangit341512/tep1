@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
 import { nav, site } from "@/lib/site";
 
@@ -11,9 +11,13 @@ export function Navbar() {
   const path = usePathname();
   const { count, total, setOpen } = useCart();
   const [expanded, toggle] = useState(false);
+  useEffect(() => toggle(false), [path]);
   return (
     <header
       className="sticky top-0 z-50 border-b-2 border-ink bg-ink text-white"
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) toggle(false);
+      }}
       onKeyDown={(e) => {
         if (e.key === "Escape") toggle(false);
       }}

@@ -48,8 +48,21 @@ export function Footer() {
             Get in touch
           </p>
           <ul className="space-y-2 text-sm font-semibold">
-            {site.address && <li className="font-medium text-shell/70">{site.address}</li>}
-            {site.hours && <li className="font-medium text-shell/70">Open: {site.hours}</li>}
+            {site.address && (
+              <li className="font-medium text-shell/70">
+                <a
+                  href={site.directionsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:underline"
+                >
+                  {site.fullAddress}
+                </a>
+              </li>
+            )}
+            {site.hours && (
+              <li className="font-medium text-shell/70">Open: {site.hours}</li>
+            )}
             <li>
               <a className="hover:text-yolk" href={site.phoneHref}>
                 {site.phone}
@@ -66,7 +79,7 @@ export function Footer() {
               </a>
             </li>
             {site.swiggyUrl && (
-            <li>
+              <li>
                 <a
                   className="hover:text-yolk"
                   href={site.swiggyUrl}

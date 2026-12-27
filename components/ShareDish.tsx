@@ -1,10 +1,14 @@
 "use client";
+import { dishById } from "@/lib/dishes";
 import { useState } from "react";
 import type { MenuItem } from "@/lib/menu";
 export function ShareDish({ item }: { item: MenuItem }) {
   const [status, setStatus] = useState("");
   async function share() {
-    const url = new URL("/menu#dish-" + item.id, location.origin).href;
+    const url = new URL(
+      dishById.get(item.id)?.path ?? "/menu#dish-" + item.id,
+      location.origin,
+    ).href;
     const text =
       item.name + " · ₹" + item.price + " at The Egg Press, Jagatpura";
     try {

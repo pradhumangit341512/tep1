@@ -8,9 +8,9 @@
 //    customers are never sent to the wrong place.
 const SWIGGY_URL = "";
 // 2. Full street address, shown on Contact and in Google's structured data.
-const ADDRESS = "";
+const ADDRESS = "Capital High Street Food Cart, opposite AU Bank, Jagatpura";
 // 3. Opening hours, e.g. "Mon–Sun, 5:00 PM – 12:00 AM".
-const HOURS = "";
+const HOURS = "Daily, 5:30 PM – 11:30 PM";
 // 4. Instagram page URL (optional).
 const INSTAGRAM = "";
 // ─────────────────────────────────────────────────────────────────────────
@@ -19,7 +19,10 @@ const env = (v: string | undefined, fallback: string) =>
   v && v.trim() !== "" ? v.trim() : fallback;
 
 const placeId = "ChIJ9UyM0o3JbTkRO_QD1T8BOXE";
-const mapsQuery = encodeURIComponent("The Egg Press, Jagatpura, Jaipur");
+const address = env(process.env.NEXT_PUBLIC_ADDRESS, ADDRESS);
+const pin = env(process.env.NEXT_PUBLIC_PIN_CODE, "302017");
+const fullAddress = address + ", Jaipur, Rajasthan " + pin;
+const mapsQuery = encodeURIComponent("The Egg Press, " + fullAddress);
 export const site = {
   name: "The Egg Press",
   tagline: "Fresh. Fast. Egg-cellent.",
@@ -44,14 +47,17 @@ export const site = {
     "&destination_place_id=" +
     placeId,
   swiggyUrl: env(process.env.NEXT_PUBLIC_SWIGGY_URL, SWIGGY_URL),
-  address: env(process.env.NEXT_PUBLIC_ADDRESS, ADDRESS),
+  address,
+  fullAddress,
   hours: env(process.env.NEXT_PUBLIC_HOURS, HOURS),
+  // Only publish machine-readable hours while the verified schedule applies.
+  openingHours: process.env.NEXT_PUBLIC_HOURS?.trim() ? undefined : "Mo-Su 17:30-23:30",
   instagram: env(process.env.NEXT_PUBLIC_INSTAGRAM, INSTAGRAM),
   // Production address of the site. Change it when you connect a custom domain.
   url: new URL(
-    env(process.env.NEXT_PUBLIC_SITE_URL, "https://tep1-two.vercel.app"),
+    env(process.env.NEXT_PUBLIC_SITE_URL, "https://www.theeggpress.in"),
   ).origin,
-  pin: env(process.env.NEXT_PUBLIC_PIN_CODE, ""),
+  pin,
   // Optional analytics / Search Console (leave empty to disable)
   gaId: env(process.env.NEXT_PUBLIC_GA_ID, ""), // e.g. G-XXXXXXXXXX
   gscToken: env(process.env.NEXT_PUBLIC_GSC_VERIFICATION, ""),

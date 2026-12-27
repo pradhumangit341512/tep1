@@ -4,6 +4,21 @@ import { PHASE_DEVELOPMENT_SERVER } from "next/constants.js";
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    // Keep Google's ownership file reachable on the previous origin too.
+    const origin = new URL(
+      process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.theeggpress.in",
+    );
+    if (origin.hostname === "tep1-two.vercel.app") return [];
+    return [
+      {
+        source: "/:path((?!googlecdb7007e5f32b99e[.]html$).*)",
+        has: [{ type: "host", value: "tep1-two[.]vercel[.]app" }],
+        destination: origin.origin + "/:path",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

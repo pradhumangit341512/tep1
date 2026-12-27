@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/PageHeader";
 import { JsonLd } from "@/components/JsonLd";
+import { DishName } from "@/components/DishName";
 import { DishImage } from "@/components/DishImage";
 import { AddButton } from "@/components/AddButton";
 import { tabs } from "@/lib/menu";
@@ -96,7 +97,7 @@ export default async function CategoryPage(props: Props) {
                 className="menu-picture"
               />
               <div className="min-w-0 flex-1">
-                <h3 className="font-extrabold">{item.name}</h3>
+                <DishName item={item} />
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                   <strong>₹{item.price}</strong>
                   <AddButton item={item} />

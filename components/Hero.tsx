@@ -42,8 +42,8 @@ export function Hero() {
             </span>
           </h1>
           <p className="max-w-[28rem] font-semibold">
-            Fresh off the tawa in Jaipur. Choose from 70+ egg dishes and a full
-            pure veg menu.
+            Visit The Egg Press opposite AU Bank in Jagatpura, Jaipur. Try our
+            omelettes, egg rolls, bhurji and pure veg dishes.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link className="action" href="/menu">

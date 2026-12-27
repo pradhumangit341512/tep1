@@ -13,6 +13,7 @@ import {
 import { categoryPhotos, type Photo } from "@/lib/photos";
 import { AddButton } from "./AddButton";
 
+import { DishName } from "@/components/DishName";
 import { DishImage } from "./DishImage";
 import { Surprise } from "./Surprise";
 import { ShareDish } from "./ShareDish";
@@ -68,7 +69,7 @@ export function MenuExplorer({ photos }: { photos: Record<string, Photo> }) {
     );
     if (current?.parentElement)
       current.parentElement.scrollLeft = current.offsetLeft - 12;
-  }, [active]);
+  }, [active, veg, featured]);
 
   function change(id: string) {
     select(id);
@@ -82,7 +83,15 @@ export function MenuExplorer({ photos }: { photos: Record<string, Photo> }) {
     if (menu.current && menu.current.getBoundingClientRect().top < 68)
       menu.current.scrollIntoView({ behavior: "instant" });
   }
-  const q = query.trim().toLowerCase();
+  const normalize = (value: string) =>
+    value
+      .toLowerCase()
+      .replace(/omelet(te)?s?/g, "omelette")
+      .replace(/anday|anda|eggs?/g, "egg")
+      .replace(/bhurji|burji|bhurjee/g, "bhurji")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  const terms = normalize(query).split(" ");
   const options = sections.filter(
     (c) =>
       (!veg || c.veg || c === extras) &&
@@ -98,9 +107,16 @@ export function MenuExplorer({ photos }: { photos: Record<string, Photo> }) {
           (!single || i.id === single) &&
           (!veg || !i.egg) &&
           (!featured || best.has(i.id)) &&
-          (i.name + " " + c.title + " " + (i.tag ?? ""))
-            .toLowerCase()
-            .includes(q),
+          terms.every((term) =>
+            normalize(
+              [
+                i.name,
+                c.title,
+                i.tag,
+                c.veg ? "veg" : c.id === "extras" ? "" : "egg",
+              ].join(" "),
+            ).includes(term),
+          ),
       );
       if (sort !== "default")
         items.sort((a, b) =>
@@ -228,7 +244,7 @@ export function MenuExplorer({ photos }: { photos: Record<string, Photo> }) {
                       {launchIds.has(item.id) && (
                         <span className="new-badge">New</span>
                       )}
-                      <h3 className="font-extrabold">{item.name}</h3>
+                      <DishName item={item} />
                       {single && <ShareDish item={item} />}
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-1">
                         <strong>₹{item.price}</strong>

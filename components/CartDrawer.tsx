@@ -100,7 +100,9 @@ export function CartDrawer() {
               {lines.map((l) => (
                 <li key={l.id} className="flex items-center gap-2 py-4">
                   <div className="min-w-0 flex-1">
-                    <p className="font-bold leading-snug">{l.name}</p>
+                    <p className="break-words font-bold leading-snug">
+                      {l.name}
+                    </p>
                     <p className="text-sm text-ink/60">₹{l.price} each</p>
                   </div>
                   <AddButton item={l} />
@@ -111,7 +113,7 @@ export function CartDrawer() {
                     type="button"
                     onClick={() => remove(l.id)}
                     aria-label={`Delete ${l.name}`}
-                    className="text-ink/80 hover:text-chilli"
+                    className="grid size-10 shrink-0 place-items-center text-ink/80 hover:text-chilli"
                   >
                     ✕
                   </button>

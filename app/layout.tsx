@@ -1,3 +1,4 @@
+import { ContactEvents } from "@/components/ContactEvents";
 import { JsonLd } from "@/components/JsonLd";
 import { restaurant } from "@/lib/seo";
 import type { Metadata, Viewport } from "next";
@@ -55,6 +56,7 @@ export default function RootLayout({
         </CartProvider>
         {/^G-[A-Z0-9]+$/.test(site.gaId) && (
           <>
+            <ContactEvents />
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`}
               strategy="afterInteractive"
