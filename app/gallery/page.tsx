@@ -28,19 +28,19 @@ export default function Gallery() {
   return (
     <>
       <PageHeader eyebrow="Gallery" title="Eat with your eyes first." />
-      <section className="mx-auto max-w-6xl px-5 py-24">
+      <section className="mx-auto max-w-6xl px-5 py-10 sm:py-16">
         {photos.length > 0 ? (
-          <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+          <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {photos.map((p, i) => (
-              <li key={p.src} className="mb-4 break-inside-avoid">
+              <li key={p.src}>
                 <Reveal delay={(i % 3) * 0.08}>
                   <Image
                     src={p.src}
                     alt={p.alt}
                     width={800}
                     height={800}
-                    sizes="(min-width:1024px) 360px, (min-width:640px) 48vw, 94vw"
-                    className="h-auto w-full rounded-3xl border-4 border-ink"
+                    sizes="(min-width:1024px) 264px, 48vw"
+                    className="aspect-square w-full rounded-2xl border-2 border-ink object-cover sm:rounded-3xl sm:border-4"
                   />
                 </Reveal>
               </li>
